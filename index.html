@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPEDC · Aula 05–06 · Exame Físico do Aparelho Respiratório</title>
+<style>
+  :root {
+    --navy: #1A2B3C;
+    --red: #C0392B;
+    --gold: #D4AC0D;
+    --blue: #1A5276;
+    --green: #1E8449;
+    --light: #ECF0F1;
+    --muted: #7F8C8D;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f8; color: #222; }
+
+  header {
+    background: var(--navy);
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 28px;
+  }
+  .logo-circle {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: var(--red);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 18px; color: #fff; flex-shrink: 0;
+    letter-spacing: -1px;
+  }
+  .header-text { flex: 1; }
+  .header-text h1 { color: #fff; font-size: 18px; font-weight: 700; }
+  .header-text small { color: #adb5bd; font-size: 12px; }
+  .badge {
+    background: var(--gold); color: var(--navy);
+    padding: 4px 12px; border-radius: 20px;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  #progress-bar {
+    height: 4px; background: var(--gold);
+    transition: width 0.4s ease;
+  }
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    color: #fff; text-align: center; padding: 40px 20px 32px;
+  }
+  .hero-num { font-size: 64px; font-weight: 900; color: var(--gold); line-height: 1; }
+  .hero-title { font-size: 22px; font-weight: 700; margin: 8px 0 4px; }
+  .hero-sub { font-size: 14px; color: #adb5bd; margin-bottom: 16px; }
+  .hero-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .tag {
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+    padding: 4px 12px; border-radius: 20px; font-size: 12px; color: #dfe6e9;
+  }
+  .tab-bar {
+    background: var(--navy);
+    display: flex; overflow-x: auto;
+    border-bottom: 3px solid #0d1b2a;
+  }
+  .tab-bar::-webkit-scrollbar { height: 4px; }
+  .tab-bar::-webkit-scrollbar-thumb { background: var(--gold); }
+  .tab-btn {
+    background: none; border: none; color: #adb5bd;
+    padding: 14px 20px; font-size: 13px; font-weight: 600;
+    cursor: pointer; white-space: nowrap;
+    border-bottom: 3px solid transparent; margin-bottom: -3px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .tab-btn:hover { color: #fff; }
+  .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .tab-content { display: none; padding: 28px 20px; max-width: 860px; margin: 0 auto; }
+  .tab-content.active { display: block; }
+  .card {
+    background: #fff; border-radius: 10px;
+    padding: 22px; margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  }
+  .card h2 {
+    font-size: 16px; font-weight: 700; color: var(--navy);
+    margin-bottom: 12px; padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold);
+  }
+  .card h3 { font-size: 14px; font-weight: 700; color: var(--blue); margin: 12px 0 6px; }
+  .card p, .card li { font-size: 14px; line-height: 1.7; color: #444; }
+  .card ul, .card ol { padding-left: 20px; margin-top: 6px; }
+  .card li { margin-bottom: 4px; }
+  .box {
+    border-radius: 8px; padding: 14px 16px; margin: 10px 0;
+    font-size: 13px; line-height: 1.6;
+  }
+  .box-gold { background: #fef9e7; border-left: 4px solid var(--gold); }
+  .box-red  { background: #fdedec; border-left: 4px solid var(--red); }
+  .box-blue { background: #eaf4fb; border-left: 4px solid var(--blue); }
+  .box-green{ background: #eafaf1; border-left: 4px solid var(--green); }
+  .box strong { color: var(--navy); }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+  th { background: var(--navy); color: #fff; padding: 8px 12px; text-align: left; font-weight: 700; }
+  td { padding: 8px 12px; border-bottom: 1px solid #e9ecef; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8f9fa; }
+  .fc-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px; margin-top: 8px;
+  }
+  .fc-wrap { perspective: 800px; height: 160px; cursor: pointer; }
+  .fc-inner {
+    width: 100%; height: 100%; position: relative;
+    transform-style: preserve-3d; transition: transform 0.55s ease;
+  }
+  .fc-wrap.flipped .fc-inner { transform: rotateY(180deg); }
+  .fc-front, .fc-back {
+    position: absolute; inset: 0; border-radius: 10px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 14px; backface-visibility: hidden;
+    text-align: center;
+  }
+  .fc-front {
+    background: var(--navy); color: #fff;
+    font-weight: 700; font-size: 14px; line-height: 1.4;
+  }
+  .fc-front span { font-size: 22px; margin-bottom: 8px; }
+  .fc-back {
+    background: var(--gold); color: var(--navy);
+    font-size: 13px; font-weight: 600; line-height: 1.5;
+    transform: rotateY(180deg);
+  }
+  .fc-hint { font-size: 11px; color: #adb5bd; margin-top: 4px; font-weight: 400; }
+  .case-card {
+    background: #fff; border-radius: 10px;
+    border: 2px solid #e9ecef; margin-bottom: 20px; overflow: hidden;
+  }
+  .case-header {
+    background: var(--navy); color: #fff;
+    padding: 14px 18px; font-weight: 700; font-size: 15px;
+  }
+  .case-body { padding: 18px; }
+  .case-body p { font-size: 14px; line-height: 1.7; color: #444; margin-bottom: 10px; }
+  .case-question {
+    background: #eaf4fb; border-left: 4px solid var(--blue);
+    padding: 12px 14px; border-radius: 6px; font-size: 14px;
+    font-weight: 600; color: var(--navy); margin-bottom: 14px;
+  }
+  .reveal-btn {
+    background: var(--red); color: #fff; border: none;
+    padding: 10px 22px; border-radius: 6px; font-size: 14px;
+    font-weight: 700; cursor: pointer; transition: background 0.2s;
+  }
+  .reveal-btn:hover { background: #a93226; }
+  .answer {
+    display: none; margin-top: 14px;
+    background: #eafaf1; border-left: 4px solid var(--green);
+    padding: 14px; border-radius: 6px; font-size: 14px; line-height: 1.7; color: #333;
+  }
+  footer {
+    text-align: center; padding: 22px 16px;
+    background: var(--navy); color: #5d7a8f; font-size: 12px; margin-top: 30px;
+  }
+  footer strong { color: var(--gold); }
+  footer a { color: var(--gold); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-circle">IP</div>
+  <div class="header-text">
+    <h1>IPEDC — Instituto de Prevenção e Ensino em Doenças Crônicas</h1>
+    <small>Material de estudo pós-aula · www.ipedc.org.br</small>
+  </div>
+  <div class="badge">AULAS 05–06 · SEMIOLOGIA MÉDICA</div>
+</header>
+<div id="progress-bar" style="width:14%"></div>
+
+<div class="hero">
+  <div class="hero-num">05·06</div>
+  <div class="hero-title">Exame Físico do Aparelho Respiratório</div>
+  <div class="hero-sub">Prof.ª Monica · Tórax · Semiologia Médica</div>
+  <div class="hero-tags">
+    <span class="tag">Inspeção</span>
+    <span class="tag">Palpação</span>
+    <span class="tag">Percussão</span>
+    <span class="tag">Ausculta</span>
+    <span class="tag">Tipos de Tórax</span>
+    <span class="tag">Ritmos Respiratórios</span>
+    <span class="tag">Ruídos Adventícios</span>
+  </div>
+</div>
+
+<nav class="tab-bar">
+  <button class="tab-btn active" onclick="showTab(0)">📋 Resumo</button>
+  <button class="tab-btn" onclick="showTab(1)">🦴 Anatomia &amp; Sinais</button>
+  <button class="tab-btn" onclick="showTab(2)">👁️ Inspeção</button>
+  <button class="tab-btn" onclick="showTab(3)">🤲 Palpação &amp; Percussão</button>
+  <button class="tab-btn" onclick="showTab(4)">🔊 Ausculta</button>
+  <button class="tab-btn" onclick="showTab(5)">🃏 Flashcards</button>
+  <button class="tab-btn" onclick="showTab(6)">🏥 Casos Clínicos</button>
+</nav>
+
+<!-- TAB 0 — RESUMO -->
+<div class="tab-content active" id="tab-0">
+  <div class="card">
+    <h2>Visão Geral da Aula</h2>
+    <p>O exame físico do aparelho respiratório segue a sequência clássica da semiologia: <strong>inspeção → palpação → percussão → ausculta</strong>. Cada etapa fornece informações complementares que, integradas, permitem hipóteses diagnósticas precisas.</p>
+    <div class="box box-gold" style="margin-top:14px;">
+      <strong>💡 Dica de prova:</strong> A queixa de <em>dor pleurítica</em> (piora à inspiração e tosse) direciona para patologia pleural ou pulmonar periférica. Combine com a posição de <em>decúbito contralateral</em> que alivia — clássico de derrame pleural.
+    </div>
+  </div>
+  <div class="card">
+    <h2>Os 4 Passos do Exame Respiratório</h2>
+    <table>
+      <tr><th>Etapa</th><th>O que avalia</th><th>Achados-chave</th></tr>
+      <tr><td><strong>Inspeção</strong></td><td>Forma do tórax, tipo de respiração, ritmo, sinais de esforço</td><td>Tipo de tórax, tiragem, ritmos patológicos</td></tr>
+      <tr><td><strong>Palpação</strong></td><td>Expansibilidade, frêmito toracovocal (FTV)</td><td>Assimetria, FTV aumentado/diminuído</td></tr>
+      <tr><td><strong>Percussão</strong></td><td>Densidade do parênquima e espaços aéreos</td><td>Claro pulmonar, maciço, timpânico</td></tr>
+      <tr><td><strong>Ausculta</strong></td><td>Murmúrio vesicular, ruídos adventícios</td><td>MV abolido, sibilos, roncos, estertores</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Sinais Gerais — Resumo Rápido</h2>
+    <div class="box box-blue">
+      <strong>Cianose:</strong> coloração azulada de mucosas e extremidades. Indica hipóxia grave (SatO₂ &lt; 85% aprox.). Central (mucosa oral) vs. Periférica (extremidades frias).
+    </div>
+    <div class="box box-blue" style="margin-top:8px;">
+      <strong>Baqueteamento digital:</strong> alargamento indolor das falanges distais, ângulo hiponicural &gt; 180°. Associado a doenças pulmonares crônicas, cardiopatias cianóticas, cirrose.
+    </div>
+    <div class="box box-blue" style="margin-top:8px;">
+      <strong>Circulação colateral:</strong> veias superficiais dilatadas no tórax. Fluxo ascendente = obstrução de VCS. Fluxo descendente = obstrução de VCI.
+    </div>
+  </div>
+</div>
+
+<!-- TAB 1 — ANATOMIA & SINAIS -->
+<div class="tab-content" id="tab-1">
+  <div class="card">
+    <h2>Anatomia de Superfície do Tórax</h2>
+    <h3>Limites do Tórax</h3>
+    <ul>
+      <li><strong>Anterior:</strong> da clavícula até a 6ª costela (limite inferior do tórax anterior)</li>
+      <li><strong>Posterior:</strong> da coluna até a ponta da escápula + 4 dedos abaixo</li>
+      <li><strong>Lateral:</strong> da axila até o rebordo costal</li>
+    </ul>
+    <div class="box box-gold" style="margin-top:12px;">
+      <strong>Regra prática:</strong> Ponta da escápula = T7. Adicione 4 dedos → base do pulmão posterior. Use isso para localizar ausculta e percussão.
+    </div>
+  </div>
+  <div class="card">
+    <h2>Marcos Topográficos</h2>
+    <table>
+      <tr><th>Linha</th><th>Referência anatômica</th></tr>
+      <tr><td>Medioesternal</td><td>Centro do esterno</td></tr>
+      <tr><td>Hemiclavicular</td><td>Ponto médio da clavícula</td></tr>
+      <tr><td>Axilar anterior</td><td>Prega axilar anterior</td></tr>
+      <tr><td>Axilar média</td><td>Ápice da axila</td></tr>
+      <tr><td>Axilar posterior</td><td>Prega axilar posterior</td></tr>
+      <tr><td>Paravertebral</td><td>Lateral aos processos espinhosos</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Sinais Gerais — Detalhamento</h2>
+    <h3>Cianose</h3>
+    <ul>
+      <li><strong>Central:</strong> mucosa oral azulada — hipóxia sistêmica (shunt D→E, insuficiência respiratória grave)</li>
+      <li><strong>Periférica:</strong> extremidades frias e azuladas — vasoconstrição periférica (frio, baixo débito)</li>
+    </ul>
+    <h3>Baqueteamento Digital</h3>
+    <ul>
+      <li>Pulmonar: neoplasia, fibrose, abscesso crônico, bronquiectasia</li>
+      <li>Cardíaco: cardiopatias cianóticas, endocardite</li>
+      <li>Outros: cirrose hepática, doença inflamatória intestinal</li>
+    </ul>
+    <h3>Circulação Colateral</h3>
+    <p>Dilatação de veias superficiais torácicas por obstrução de grandes vasos. Direção do fluxo define o nível da obstrução.</p>
+  </div>
+</div>
+
+<!-- TAB 2 — INSPEÇÃO -->
+<div class="tab-content" id="tab-2">
+  <div class="card">
+    <h2>Inspeção Estática — Tipos de Tórax</h2>
+    <table>
+      <tr><th>Tipo</th><th>Características</th><th>Associação Clínica</th></tr>
+      <tr><td><strong>Tonel (enfisematoso)</strong></td><td>Diâmetro AP ≈ transverso; costelas horizontalizadas; ângulo de Charpy aberto</td><td>DPOC, enfisema pulmonar</td></tr>
+      <tr><td><strong>Carinatum (peito de pombo)</strong></td><td>Protrusão anterior do esterno</td><td>Raquitismo, asma crônica na infância</td></tr>
+      <tr><td><strong>Excavatum (peito escavado)</strong></td><td>Depressão do esterno</td><td>Congênito, síndrome de Marfan</td></tr>
+      <tr><td><strong>Cifótico</strong></td><td>Curvatura exagerada posterior da coluna</td><td>Osteoporose, anquilose</td></tr>
+      <tr><td><strong>Escoliótico</strong></td><td>Desvio lateral + rotação da coluna</td><td>Idiopático, congênito</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Inspeção Dinâmica — Frequência e Ritmos</h2>
+    <h3>Frequência Normal</h3>
+    <p><strong>Eupneia: 14–20 irpm</strong> em adultos. Bradipneia &lt; 14 irpm. Taquipneia &gt; 20 irpm.</p>
+    <h3>Ritmos Patológicos</h3>
+    <table style="margin-top:10px;">
+      <tr><th>Ritmo</th><th>Padrão</th><th>Causa Típica</th></tr>
+      <tr><td><strong>Cheyne-Stokes</strong></td><td>Crescendo-decrescendo com apneia central</td><td>ICC grave, TCE, insuficiência renal, altitude</td></tr>
+      <tr><td><strong>Kussmaul</strong></td><td>Profundo e rápido, regular</td><td>Acidose metabólica (CAD, uremia)</td></tr>
+      <tr><td><strong>Biot</strong></td><td>Irregular com apneias abruptas</td><td>Lesão bulbar/pontina, meningite</td></tr>
+      <tr><td><strong>Suspiroso</strong></td><td>Respiração normal com suspiros periódicos</td><td>Ansiedade, dor</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Tiragem</h2>
+    <p>Retração visível dos tecidos moles durante a inspiração, indicando uso de musculatura acessória por esforço respiratório aumentado.</p>
+    <h3>Tipos por Localização</h3>
+    <ul>
+      <li><strong>Supraclavicular:</strong> acima da clavícula</li>
+      <li><strong>Supraesternal:</strong> fúrcula esternal — obstrução alta</li>
+      <li><strong>Intercostal:</strong> entre os espaços intercostais</li>
+      <li><strong>Subcostal:</strong> abaixo do rebordo costal</li>
+    </ul>
+    <div class="box box-red" style="margin-top:12px;">
+      <strong>⚠️ Atenção:</strong> Tiragem supraesternal em criança = obstrução de via aérea superior até prova em contrário (crupe, epiglotite, corpo estranho). Emergência!
+    </div>
+  </div>
+</div>
+
+<!-- TAB 3 — PALPAÇÃO & PERCUSSÃO -->
+<div class="tab-content" id="tab-3">
+  <div class="card">
+    <h2>Palpação — Expansibilidade</h2>
+    <p>Mãos posicionadas simetricamente, polegares próximos à linha mediana. Solicita-se inspiração profunda e observa-se amplitude e simetria.</p>
+    <table>
+      <tr><th>Expansibilidade</th><th>Significado</th></tr>
+      <tr><td>Simétrica e ampla</td><td>Normal</td></tr>
+      <tr><td>Diminuída unilateral</td><td>Derrame pleural, pneumotórax, atelectasia, fibrose ipsilateral</td></tr>
+      <tr><td>Diminuída bilateral</td><td>DPOC grave, derrame bilateral, fibrose difusa</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Palpação — Frêmito Toracovocal (FTV)</h2>
+    <p>Vibração transmitida pela voz palpada sobre o tórax. Paciente fala <strong>"trinta e três"</strong> de forma clara enquanto o examinador palpa com a borda cubital ou palmar das mãos, comparando os dois lados.</p>
+    <table>
+      <tr><th>FTV</th><th>Mecanismo</th><th>Causa</th></tr>
+      <tr><td><strong>Aumentado</strong></td><td>Condensação transmite melhor as vibrações</td><td>Pneumonia lobar (consolidação)</td></tr>
+      <tr><td><strong>Diminuído</strong></td><td>Ar ou líquido interposto atenua a vibração</td><td>Pneumotórax (ar), derrame pleural (líquido), enfisema</td></tr>
+      <tr><td><strong>Abolido</strong></td><td>Barreira completa</td><td>Grande derrame, atelectasia total</td></tr>
+    </table>
+    <div class="box box-gold" style="margin-top:12px;">
+      <strong>Macete FTV:</strong> Condensação = conduz (FTV↑). Ar/Líquido = atenua (FTV↓). Pense: o líquido e o ar bloqueiam o som assim como bloqueiam na percussão.
+    </div>
+  </div>
+  <div class="card">
+    <h2>Percussão</h2>
+    <p>Dedo plexímetro sobre o espaço intercostal paralelo às costelas; golpe firme e rápido com o dedo percutidor. Compare o mesmo nível nos dois lados.</p>
+    <table>
+      <tr><th>Som</th><th>Características</th><th>Significado</th></tr>
+      <tr><td><strong>Claro pulmonar</strong></td><td>Ressonante, longo, grave</td><td>Parênquima aerado normal</td></tr>
+      <tr><td><strong>Submaciço</strong></td><td>Intermediário</td><td>Consolidação parcial, pequeno derrame</td></tr>
+      <tr><td><strong>Maciço</strong></td><td>Curto, alto, sem ressonância</td><td>Consolidação (pneumonia), derrame pleural, atelectasia</td></tr>
+      <tr><td><strong>Hipersonoro</strong></td><td>Muito ressonante, mais grave</td><td>Enfisema, pneumotórax</td></tr>
+      <tr><td><strong>Timpânico</strong></td><td>Drum-like, muito ressonante</td><td>Pneumotórax, colo interposto</td></tr>
+    </table>
+    <div class="box box-gold" style="margin-top:12px;">
+      <strong>Regra:</strong> Derrame pleural → maciço na base que desloca com posição. Pneumotórax → hipersonoro/timpânico + desvio de traqueia para o lado oposto.
+    </div>
+  </div>
+</div>
+
+<!-- TAB 4 — AUSCULTA -->
+<div class="tab-content" id="tab-4">
+  <div class="card">
+    <h2>Murmúrio Vesicular (MV)</h2>
+    <p>Som suave gerado pelo fluxo de ar nos alvéolos e pequenos brônquios. Predomina na inspiração e início da expiração. Use o <strong>diafragma</strong> do estetoscópio firmemente aplicado. Compare sempre os dois lados no mesmo nível.</p>
+    <table>
+      <tr><th>MV</th><th>Significado</th></tr>
+      <tr><td>Normal (simétrico)</td><td>Parênquima ventilado adequadamente</td></tr>
+      <tr><td>Diminuído</td><td>Enfisema, derrame pleural, pneumotórax, obesidade, hipoventilação</td></tr>
+      <tr><td>Sopro brônquico (aumentado)</td><td>Condensação — pneumonia consolidada</td></tr>
+      <tr><td>Abolido</td><td>Grande derrame, atelectasia total, pneumotórax volumoso</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Ruídos Adventícios</h2>
+    <div class="box box-blue" style="margin-bottom:14px;">
+      <strong>Regra de localização anatômica:</strong><br>
+      🫁 <strong>Sibilos e roncos</strong> → gerados nos <em>brônquios</em> (via aérea média e grande)<br>
+      🫧 <strong>Estertores (crepitações)</strong> → gerados nos <em>alvéolos</em> e pequenas vias aéreas
+    </div>
+    <table>
+      <tr><th>Ruído</th><th>Características</th><th>Causa Típica</th></tr>
+      <tr><td><strong>Sibilo</strong></td><td>Agudo, musical, expiratório predominante</td><td>Broncoespasmo — asma, DPOC</td></tr>
+      <tr><td><strong>Ronco</strong></td><td>Grave, tipo ronco, expiratório predominante</td><td>Secreção em brônquios calibrosos — bronquite</td></tr>
+      <tr><td><strong>Estertores finos (crepitações)</strong></td><td>"Sal na frigideira" ou velcro; fim da inspiração</td><td>Fibrose, EAP inicial, pneumonia intersticial</td></tr>
+      <tr><td><strong>Estertores grossos (subcrepitações)</strong></td><td>Grosseiros; início e meio da inspiração</td><td>Pneumonia bacteriana, bronquiectasia, EAP grave</td></tr>
+      <tr><td><strong>Atrito pleural</strong></td><td>Couro se roçando; bifásico (insp. + exp.)</td><td>Pleurite, infarto pulmonar</td></tr>
+    </table>
+    <div class="box box-gold" style="margin-top:12px;">
+      <strong>Macete final:</strong> Sibilos = brônquios estreitados (asma/DPOC) · Crepitações = líquido/fibrose nos alvéolos · Atrito = pleuras inflamadas se roçando
+    </div>
+  </div>
+</div>
+
+<!-- TAB 5 — FLASHCARDS -->
+<div class="tab-content" id="tab-5">
+  <div class="card">
+    <h2>Flashcards — Clique para virar</h2>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Toque no cartão para revelar a resposta.</p>
+    <div class="fc-grid">
+
+      <div class="fc-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="fc-inner">
+          <div class="fc-front"><span>🌀</span>Cheyne-Stokes<div class="fc-hint">Padrão e causa?</div></div>
+          <div class="fc-back">Crescendo-decrescendo com apneia central. Causas: ICC grave, TCE, insuficiência renal, altitude.</div>
+        </div>
+      </div>
+
+      <div class="fc-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="fc-inner">
+          <div class="fc-front"><span>💨</span>Kussmaul<div class="fc-hint">Quando suspeitar?</div></div>
+          <div class="fc-back">Respiração profunda e rápida, regular. Compensação de acidose metabólica grave — cetoacidose diabética, uremia.</div>
+        </div>
+      </div>
+
+      <div class="fc-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="fc-inner">
+          <div class="fc-front"><span>🧠</span>Ritmo de Biot<div class="fc-hint">O que indica?</div></div>
+          <div class="fc-back">Incursões irregulares com apneias abruptas. Lesão bulbar/pontina do centro respiratório. Pior prognóstico.</div>
+        </div>
+      </div>
+
+      <div class="fc-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="fc-inner">
+          <div class="fc-front"><span>🥁</span>Percussão maciça<div class="fc-hint">Causas?</div></div>
+          <div class="fc-back">Consolidação (pneumonia) ou derrame pleural. Derrame: maciço na base que muda com posição.</div>
+        </div>
+      </div>
+
+      <div class="fc-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="fc-inner">
+          <div class="fc-front"><span>🔊</span>FTV aumentado<div class="fc-hint">Mecanismo?</div></div>
+          <div class="fc-back">Condensação do parênquima transmite melhor as vibrações vocais. Principal: pneumonia lobar consolidada.</div>
+        </div>
+      </div>
+
+      <div class="fc-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="fc-inner">
+          <div class="fc-front"><span>🌬️</span>Sibilo vs. Ronco<div class="fc-hint">Diferença?</div></div>
+          <div class="fc-back">Ambos brônquicos. Sibilo = agudo, musical (broncoespasmo/asma). Ronco = grave (secreção em brônquios calibrosos).</div>
+        </div>
+      </div>
+
+      <div class="fc-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="fc-inner">
+          <div class="fc-front"><span>🫧</span>Crepitação fina<div class="fc-hint">Origem e causa?</div></div>
+          <div class="fc-back">Alveolar. "Velcro" no fim da inspiração. Fibrose pulmonar, EAP inicial, pneumonia intersticial.</div>
+        </div>
+      </div>
+
+      <div class="fc-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="fc-inner">
+          <div class="fc-front"><span>🏷️</span>Tiragem supraesternal<div class="fc-hint">O que indica?</div></div>
+          <div class="fc-back">Obstrução de via aérea superior. Emergência! Crupe, epiglotite, corpo estranho — especialmente em crianças.</div>
+        </div>
+      </div>
+
+      <div class="fc-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="fc-inner">
+          <div class="fc-front"><span>🍾</span>Tórax em tonel<div class="fc-hint">Formato e causa?</div></div>
+          <div class="fc-back">Diâmetro AP ≈ transverso, costelas horizontalizadas, ângulo de Charpy aberto. Clássico de DPOC/enfisema.</div>
+        </div>
+      </div>
+
+      <div class="fc-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="fc-inner">
+          <div class="fc-front"><span>🩺</span>Baqueteamento<div class="fc-hint">3 grupos de causas</div></div>
+          <div class="fc-back">1) Pulmonar: neoplasia, fibrose, bronquiectasia. 2) Cardíaco: cianótica, endocardite. 3) Outros: cirrose, DII.</div>
+        </div>
+      </div>
+
+      <div class="fc-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="fc-inner">
+          <div class="fc-front"><span>📐</span>Eupneia<div class="fc-hint">FR normal em adultos?</div></div>
+          <div class="fc-back">14 a 20 irpm. Bradipneia &lt; 14. Taquipneia &gt; 20. Em neonatos pode chegar a 60 irpm (normal).</div>
+        </div>
+      </div>
+
+      <div class="fc-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="fc-inner">
+          <div class="fc-front"><span>🌊</span>Atrito Pleural<div class="fc-hint">Características?</div></div>
+          <div class="fc-back">Som de couro se roçando, bifásico (inspiração + expiração). Pleurite inflamatória ou infarto pulmonar com acometimento pleural.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- TAB 6 — CASOS CLÍNICOS -->
+<div class="tab-content" id="tab-6">
+
+  <div class="case-card">
+    <div class="case-header">🏥 Caso Clínico 1 — Trauma Cranioencefálico</div>
+    <div class="case-body">
+      <p>Paciente admitido em UTI após acidente automobilístico com trauma cranioencefálico grave. Glasgow 7. Em ventilação espontânea. A equipe observa padrão respiratório com ciclos de crescendo-decrescendo seguidos de pausas de aproximadamente 10 segundos, com retomada gradual das incursões.</p>
+      <div class="case-question">❓ Qual ritmo respiratório está sendo descrito? Qual é o mecanismo fisiopatológico?</div>
+      <button class="reveal-btn" onclick="toggleAnswer('a1')">Revelar Resposta</button>
+      <div class="answer" id="a1">
+        <strong>Ritmo de Cheyne-Stokes.</strong><br><br>
+        O TCE causa disfunção do centro respiratório por hipertensão intracraniana e isquemia cerebral. O centro perde a sensibilidade normal ao CO₂: quando o CO₂ sobe, ocorre hiperpneia progressiva (fase crescendo-decrescendo); após expirar CO₂ em excesso, o CO₂ cai abaixo do limiar de estímulo → apneia. O ciclo recomeça.<br><br>
+        <strong>Diferencial importante:</strong> Ritmo de Biot (lesão bulbar) — apneias abruptas sem a fase crescendo-decrescendo — indica pior prognóstico. No TCE grave, Biot sugere herniação iminente do tronco cerebral.
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">🏥 Caso Clínico 2 — Criança com Dificuldade Respiratória</div>
+    <div class="case-body">
+      <p>Criança de 6 anos levada ao pronto-socorro com tosse e chiado no peito há 3 dias. Mãe refere histórico de "crises de bronquite" desde os 2 anos. Ao exame: agitada, FR = 36 irpm, retração visível na região da fúrcula esternal a cada inspiração. À ausculta, sons musicais agudos bilateralmente, predominando na expiração.</p>
+      <div class="case-question">❓ Identifique: (a) o tipo de tiragem, (b) o ruído adventício, (c) sua origem anatômica e (d) o diagnóstico mais provável.</div>
+      <button class="reveal-btn" onclick="toggleAnswer('a2')">Revelar Resposta</button>
+      <div class="answer" id="a2">
+        <strong>a) Tiragem supraesternal</strong> — retração na fúrcula esternal a cada inspiração.<br><br>
+        <strong>b) Sibilos</strong> — sons musicais agudos, predominantemente expiratórios.<br><br>
+        <strong>c) Origem brônquica</strong> — gerados pelo fluxo de ar em brônquios estreitados. Regra: sibilos e roncos = brônquios; crepitações = alvéolos.<br><br>
+        <strong>d) Crise de asma brônquica</strong> — criança com histórico de "bronquite recorrente" (frequentemente asma não diagnosticada), taquipneia, tiragem e sibilos bilaterais expiratórios. Indicação imediata de broncodilatador (salbutamol inalatório) e avaliação de gravidade da crise.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <strong>IPEDC</strong> — Instituto de Prevenção e Ensino em Doenças Crônicas<br>
+  <a href="http://www.ipedc.org.br">www.ipedc.org.br</a> · Material exclusivo para alunos · Aulas 05–06 · Semiologia Médica
+</footer>
+
+<script>
+  function showTab(n) {
+    document.querySelectorAll('.tab-content').forEach(function(t, i) {
+      t.classList.toggle('active', i === n);
+    });
+    document.querySelectorAll('.tab-btn').forEach(function(b, i) {
+      b.classList.toggle('active', i === n);
+    });
+    var pct = Math.round((n / 6) * 100);
+    document.getElementById('progress-bar').style.width = Math.max(14, pct) + '%';
+  }
+
+  function toggleAnswer(id) {
+    var el = document.getElementById(id);
+    var btn = el.previousElementSibling;
+    if (el.style.display === 'block') {
+      el.style.display = 'none';
+      btn.textContent = 'Revelar Resposta';
+    } else {
+      el.style.display = 'block';
+      btn.textContent = 'Ocultar Resposta';
+    }
+  }
+</script>
+</body>
+</html>
